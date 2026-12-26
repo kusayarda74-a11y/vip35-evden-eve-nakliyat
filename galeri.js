@@ -6,7 +6,7 @@
     { ad: "Paketleme Galerisi", aciklama: "Eşyaların paketlenme aşamalarını inceleyin.",
       dosyalar: ["paketleme.jpg.jpg"].concat(
         Array.from({ length: 15 }, function (_, i) {
-          return "paketleme/" + String(i + 1).padStart(2, "0") + ".jpg";
+          return "paketleme/" + String(i + 1).padStart(2, "0") + ".jpg.jpg";
         })
       ) },
     { ad: "Nakliye Araçlarımız", aciklama: "Nakliye araçlarımızın fotoğraflarını görün.",
