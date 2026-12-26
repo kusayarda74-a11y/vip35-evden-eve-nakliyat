@@ -1,0 +1,1 @@
+Kamyon galerisi
