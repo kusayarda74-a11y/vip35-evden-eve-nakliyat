@@ -94,6 +94,62 @@
         <button class="cta send" type="submit">WhatsApp ile Teklif İste →</button><p class="hint" id="durum" role="status">Mesajı göndermeden önce WhatsApp’ta kontrol edebilirsiniz.</p>
       </form>
     </div></section>
+    <section class="section" id="yorumlar">
+  <div class="wrap">
+    <h2>⭐ Müşteri Yorumları</h2>
+    <p>Deneyiminizi paylaşın.</p>
+
+    <div class="card">
+      <form id="yorumFormu">
+        <label>Puanınız
+          <select id="yildiz" required>
+            <option value="">Yıldız seçin</option>
+            <option>⭐⭐⭐⭐⭐</option>
+            <option>⭐⭐⭐⭐</option>
+            <option>⭐⭐⭐</option>
+            <option>⭐⭐</option>
+            <option>⭐</option>
+          </select>
+        </label>
+
+        <label>Yorumunuz
+          <textarea id="yorumMetni" required
+            placeholder="İsim ve telefon yazmayın."
+            rows="4"></textarea>
+        </label>
+
+        <button class="cta send" type="submit">
+          Yorumu WhatsApp ile Gönder
+        </button>
+        <p class="hint">
+          Yorumunuz onaylandıktan sonra isimsiz yayımlanabilir.
+        </p>
+      </form>
+    </div>
+
+    <div id="yayindakiYorumlar">
+      <h3>Yayımlanan yorumlar</h3>
+      <p>Henüz yayımlanan yorum yok.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+document.getElementById("yorumFormu")
+  .addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const puan = document.getElementById("yildiz").value;
+    const yorum = document.getElementById("yorumMetni").value;
+
+    const mesaj = "VIP 35 müşteri yorumu\n"
+      + puan + "\n" + yorum;
+
+    window.location.href = "https://wa.me/"
+      + whatsappNumarasi
+      + "?text=" + encodeURIComponent(mesaj);
+  });
+</script>
   </main>
   <footer><div class="wrap">© VIP 35 Evden Eve Nakliyat</div></footer>
   <script>
