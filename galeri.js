@@ -15,7 +15,9 @@
         return numara === "08" ? "08jpg.jpg" : numara + ".jpg.jpg";
       }) },
     { ad: "Asansör Kurulumu", aciklama: "Dış taşıma asansörünün kurulumunu inceleyin.",
-      dosyalar: ["asansor-1.jpg", "asansor-2.jpg", "asansor-3.jpg"] }
+      dosyalar: ["01.jpg.jpeg", "02.jpg.jpeg", "03.jpg.jpg", "04.jpg.jpeg", "05.jpg.jpeg",
+        "06.jpg.jpg", "07.jpg.png", "08.jpg.png", "09.jpg.jpg", "10.jpg.jpg",
+        "11.jpg.jpg", "12.jpg.jpg", "13.jpg.jpg", "15.jpg.jpg", "16.jpg.jpg"] }
   ];
   const stil = document.createElement("style");
   stil.textContent = [
