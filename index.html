@@ -12,11 +12,15 @@
   </header>
 
   <main>
-    <section>
-      <h2>Güvenli ve Kolay Taşınma</h2>
-      <p>Ev ve ofis taşımacılığı için ücretsiz fiyat teklifi alın.</p>
-      <a href="#fiyat-al">Ücretsiz Fiyat Al</a>
-    </section>
+    <section class="hero">
+  <span class="badge">VIP 35 NAKLİYAT</span>
+  <h2>Yeni Evinize Güvenle Taşının</h2>
+  <p>
+    Evden eve nakliyat, profesyonel paketleme ve
+    ofis taşımacılığı hizmetleri için ücretsiz teklif alın.
+  </p>
+  <a href="#fiyat-al">Ücretsiz Fiyat Al</a>
+</section>
 
     <section>
       <h2>Hizmetlerimiz</h2>
@@ -28,13 +32,87 @@
     </section>
 
     <section id="fiyat-al">
-      <h2>Ücretsiz Fiyat Al</h2>
-      <p>Taşınma bilgilerinizi paylaşarak teklif isteyin.</p>
-    </section>
+  <h2>Ücretsiz Fiyat Al</h2>
+  <p>Taşınma bilgilerinizi doldurun, WhatsApp üzerinden teklif isteyin.</p>
+
+  <form id="teklifFormu">
+    <label for="nereden">Nereden taşınacak?</label>
+    <input id="nereden" required placeholder="İlçe / Mahalle">
+
+    <label for="nereye">Nereye taşınacak?</label>
+    <input id="nereye" required placeholder="İlçe / Mahalle">
+
+    <label for="tarih">Taşınma tarihi</label>
+    <input id="tarih" type="date" required>
+
+    <label for="oda">Ev büyüklüğü</label>
+    <select id="oda" required>
+      <option value="">Seçiniz</option>
+      <option>1+1</option>
+      <option>2+1</option>
+      <option>3+1</option>
+      <option>4+1</option>
+      <option>5+1 ve üzeri</option>
+      <option>Diğer</option>
+    </select>
+
+    <label for="kat1">Çıkış katı</label>
+    <input id="kat1" required placeholder="Örnek: 3. kat">
+
+    <label for="kat2">Varış katı</label>
+    <input id="kat2" required placeholder="Örnek: 2. kat">
+
+    <label for="asansor">Dış asansör ihtiyacı</label>
+    <select id="asansor" required>
+      <option value="">Seçiniz</option>
+      <option>Evet</option>
+      <option>Hayır</option>
+      <option>Emin değilim</option>
+    </select>
+
+    <label for="aciklama">Ek açıklama</label>
+    <textarea id="aciklama" rows="3"
+      placeholder="Taşınma hakkında ek bilgiler"></textarea>
+
+    <button type="submit">WhatsApp ile Teklif İste</button>
+  </form>
+</section>
   </main>
 
   <footer>
     <p>© VIP 35 Evden Eve Nakliyat</p>
   </footer>
+  <script>
+  const whatsappNumarasi = "90352656227";
+
+  document.getElementById("teklifFormu")
+    .addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (!/^90[1-9]\d{9}$/.test(whatsappNumarasi)) {
+        alert("Firma WhatsApp numarası henüz eklenmedi.");
+        return;
+      }
+
+      const deger = id =>
+        document.getElementById(id).value.trim();
+
+      const mesaj =
+        "Merhaba, VIP 35 Evden Eve Nakliyat için fiyat almak istiyorum.\n\n" +
+        "Nereden: " + deger("nereden") + "\n" +
+        "Nereye: " + deger("nereye") + "\n" +
+        "Tarih: " + deger("tarih") + "\n" +
+        "Ev büyüklüğü: " + deger("oda") + "\n" +
+        "Çıkış katı: " + deger("kat1") + "\n" +
+        "Varış katı: " + deger("kat2") + "\n" +
+        "Asansör ihtiyacı: " + deger("asansor") + "\n" +
+        "Açıklama: " + (deger("aciklama") || "Yok");
+
+      const adres = "https://wa.me/" + whatsappNumarasi +
+        "?text=" + encodeURIComponent(mesaj);
+
+      window.open(adres, "_blank", "noopener,noreferrer");
+    });
+</script>
 </body>
 </html>
