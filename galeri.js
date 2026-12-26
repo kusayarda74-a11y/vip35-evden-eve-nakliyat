@@ -12,6 +12,7 @@
     { ad: "Nakliye Araçlarımız", aciklama: "Nakliye araçlarımızın fotoğraflarını görün.",
       dosyalar: Array.from({ length: 10 }, function (_, i) {
         const numara = String(i + 1).padStart(2, "0");
+        if (["03", "06", "09", "10"].includes(numara)) return "kamyon-" + numara + ".jpg";
         return numara === "08" ? "08jpg.jpg" : numara + ".jpg.jpg";
       }) },
     { ad: "Asansör Kurulumu", aciklama: "Dış taşıma asansörünün kurulumunu inceleyin.",
