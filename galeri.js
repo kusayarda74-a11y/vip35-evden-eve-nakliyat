@@ -10,7 +10,10 @@
         })
       ) },
     { ad: "Nakliye Araçlarımız", aciklama: "Nakliye araçlarımızın fotoğraflarını görün.",
-      dosyalar: ["WA_1798305660305.jpg", "kamyon-2.jpg", "kamyon-3.jpg"] },
+      dosyalar: Array.from({ length: 10 }, function (_, i) {
+        const numara = String(i + 1).padStart(2, "0");
+        return numara === "08" ? "08jpg.jpg" : numara + ".jpg.jpg";
+      }) },
     { ad: "Asansör Kurulumu", aciklama: "Dış taşıma asansörünün kurulumunu inceleyin.",
       dosyalar: ["asansor-1.jpg", "asansor-2.jpg", "asansor-3.jpg"] }
   ];
